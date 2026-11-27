@@ -1,0 +1,24 @@
+name: sharedclip
+
+x-node: &node
+  image: sharedclip:latest
+  # Docker's default seccomp profile blocks io_uring; clipd falls back to
+  # pread/pwrite without it, but the design calls for io_uring.
+  security_opt: ["seccomp=unconfined"]
+  stop_grace_period: 5s
+
+services:
+  a:
+    <<: *node
+    build: .
+    hostname: a
+    command: clipboard run --node a --peer b --foreground ${CLIPD_ARGS:-}
+    volumes: [data_a:/data, shared:/shared, ./files_a:/files]
+  b:
+    <<: *node
+    pull_policy: never   # same image, built by service a
+    hostname: b
+    command: clipboard run --node b --peer a --foreground ${CLIPD_ARGS:-}
+    volumes: [data_b:/data, shared:/shared, ./files_b:/files]
+
+volumes: { data_a: {}, data_b: {}, shared: {} }

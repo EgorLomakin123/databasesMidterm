@@ -1,0 +1,9 @@
+daemon/clipd
+daemon/clipd-debug
+daemon/unit
+__pycache__/
+.pytest_cache/
+files_a/*
+files_b/*
+!files_a/.gitkeep
+!files_b/.gitkeep

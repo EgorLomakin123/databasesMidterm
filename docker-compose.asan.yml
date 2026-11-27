@@ -1,0 +1,10 @@
+# Run the AddressSanitizer/UBSan build of clipd:
+#   docker compose -f docker-compose.yml -f docker-compose.asan.yml up -d
+services:
+  a:
+    environment: &asan
+      CLIPD: clipd-debug
+      ASAN_OPTIONS: detect_leaks=0:abort_on_error=1
+      UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+  b:
+    environment: *asan
